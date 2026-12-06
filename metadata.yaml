@@ -1,0 +1,10 @@
+version: v1.0.0
+base_image: image/sdk2_cpp_py:latest
+permissions: []
+build_env:
+  - apt update && apt install -y python3
+
+startup_commands:
+  - python3 /workspace/app/server.py
+change_log: |
+  - v1.0.0: Initial release of RealRobotOwners opt-in long-term owner review app for Unitree Go2 and G1.
