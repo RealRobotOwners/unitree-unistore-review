@@ -103,6 +103,13 @@
       <p class="lead">Help future buyers know how Unitree hardware, batteries, and software hold up over real months of use. Zero telemetry is sent unless you confirm below.</p>
 
       <form id="reviewForm">
+        <label for="robot">Which Unitree do you own?</label>
+        <select id="robot" required>
+          <option value="" selected disabled>Choose your robot</option>
+          <option value="unitree-g1">Unitree G1</option>
+          <option value="unitree-go2">Unitree Go2 (Air, Pro or EDU)</option>
+        </select>
+
         <label>Overall rating</label>
         <div class="stars" id="starRow">
           <button type="button" class="star-btn" data-val="1">1 ★</button>
@@ -138,7 +145,7 @@
         </select>
 
         <label for="review">What has worked well, and what wore out or needed attention?</label>
-        <textarea id="review" placeholder="Mention whether you run a Go2 or G1, battery life, joint reliability, app/SDK experience..." required></textarea>
+        <textarea id="review" placeholder="Battery life, joint reliability, app/SDK experience..." required></textarea>
 
         <label for="email">Private owner email (never published — enforces 1 review per owner)</label>
         <input id="email" type="email" placeholder="you@example.com" required />
@@ -153,7 +160,7 @@
       </form>
 
       <div class="foot">
-        Public directory page: <a href="https://realrobotowners.com/companies/unitree/unitree-g1/" target="_blank" rel="noopener">realrobotowners.com/companies/unitree/unitree-g1</a>
+        Public directory page: <a href="https://realrobotowners.com/companies/unitree/" target="_blank" rel="noopener">realrobotowners.com/companies/unitree</a>
       </div>
     </div>
   </div>
@@ -183,7 +190,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            robot: 'unitree-g1',
+            robot: document.getElementById('robot').value,
             rating,
             owned: document.getElementById('owned').value,
             still_using: document.getElementById('stillUsing').value,

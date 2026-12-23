@@ -23,7 +23,8 @@ STATE_PATH = Path(os.environ.get("RRO_STATE_PATH", "/workspace/app/.rro_unitree_
 UI_PATH = Path(__file__).resolve().parent / "ui" / "index.html"
 
 ALLOWED_MODELS = {
-    "unitree-g1": "Unitree G1 / Go2",
+    "unitree-g1": "Unitree G1",
+    "unitree-go2": "Unitree Go2",
 }
 ALLOWED_OWNED = {
     "Under 1 month",
@@ -65,9 +66,10 @@ def validate_and_build_payload(data: Dict[str, Any]) -> Dict[str, Any]:
     if data.get("confirmed") is not True:
         raise ValueError("Please check the confirmation box before submitting your review.")
 
-    robot = str(data.get("robot") or "unitree-g1").strip()
+    # Never guess the model: a Go2 review must not end up on the G1 page.
+    robot = str(data.get("robot") or "").strip()
     if robot not in ALLOWED_MODELS:
-        robot = "unitree-g1"
+        raise ValueError("Select which Unitree you own (G1 or Go2).")
 
     try:
         rating = int(data.get("rating"))
@@ -119,7 +121,7 @@ def forward_to_rro(payload: Dict[str, Any]) -> Dict[str, Any]:
         headers={
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "Unitree-UniStore-RealRobotOwners/1.0",
+            "User-Agent": "Unitree-UniStore-RealRobotOwners/1.1",
         },
         method="POST",
     )
@@ -165,8 +167,8 @@ class UniStoreHandler(BaseHTTPRequestHandler):
                 200,
                 {
                     "app": "RealRobotOwners Rate My Unitree",
-                    "version": "v1.0.0",
-                    "directory_url": "https://realrobotowners.com/companies/unitree/unitree-g1/",
+                    "version": "v1.1.0",
+                    "directory_url": "https://realrobotowners.com/companies/unitree/",
                     "options": [
                         {"id": 1, "name": "Check review status"},
                     ],
@@ -183,7 +185,7 @@ class UniStoreHandler(BaseHTTPRequestHandler):
                     "ok": True,
                     "elapsed_days": elapsed_days,
                     "submitted": state.get("submitted_ts") is not None,
-                    "directory_url": "https://realrobotowners.com/companies/unitree/unitree-g1/",
+                    "directory_url": "https://realrobotowners.com/companies/unitree/",
                 },
             )
             return

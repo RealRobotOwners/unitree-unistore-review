@@ -21,4 +21,4 @@ PORT=8099 RRO_STATE_PATH=/tmp/rro_unitree_test.json python3 ./app/server.py
 # Produces: dist/unitree_realrobotowners_review.tar.gz
 ```
 
-Upload `dist/unitree_realrobotowners_review.tar.gz` in the **Unitree UniStore Developer Center** (`unistore.unitree.com`). Once live, add `skillLink` to `unitree-g1` in `site/src/data/site.ts`.
+Upload `dist/unitree_realrobotowners_review.tar.gz` in the **Unitree UniStore Developer Center** (`unistore.unitree.com`). Once live, add `skillLink` to `unitree-g1` and `unitree-go2` in `site/src/data/site.ts`.

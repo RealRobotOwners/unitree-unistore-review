@@ -1,4 +1,4 @@
-version: v1.0.0
+version: v1.1.0
 base_image: image/sdk2_cpp_py:latest
 permissions: []
 build_env:
@@ -7,4 +7,5 @@ build_env:
 startup_commands:
   - python3 /workspace/app/server.py
 change_log: |
+  - v1.1.0: Owners choose Unitree G1 or Unitree Go2, so each review is saved for the right robot.
   - v1.0.0: Initial release of RealRobotOwners opt-in long-term owner review app for Unitree Go2 and G1.
